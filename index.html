@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>豆格 · 拼豆图纸生成器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">●</span>豆格 <em>BEAD GRID</em></a>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel controls">
+        <div class="panel-title"><span>01</span> 制作设置</div>
+        <label class="upload-zone" for="fileInput" id="uploadZone">
+          <input id="fileInput" type="file" accept="image/*" />
+          <span class="upload-icon">↑</span>
+          <strong>选择一张图片</strong>
+          <small>支持 JPG、PNG、WEBP</small>
+        </label>
+        <div class="file-name" id="fileName">尚未选择图片</div>
+
+        <div class="setting-group">
+          <div class="setting-label">成品网格 <span>颗</span></div>
+          <div class="dimension-inputs">
+            <label>宽 <input id="gridWidth" type="number" min="1" max="160" value="30" /></label>
+            <b>×</b>
+            <label>高 <input id="gridHeight" type="number" min="1" max="160" value="30" /></label>
+          </div>
+          <p class="hint">每格会标示实际色号；建议每边 20–80 颗。</p>
+        </div>
+
+        <div class="setting-group two-col">
+          <label>拼豆色卡
+            <select id="paletteScope">
+              <option value="221" selected>标准版 · 221 色</option>
+              <option value="291">完整版 · 291 色</option>
+            </select>
+          </label>
+          <label>缩放方式
+            <select id="fitMode">
+              <option value="cover">填满裁切</option>
+              <option value="contain">完整保留</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="check-row"><input id="removeBackground" type="checkbox" /> <span>自动消除边缘背景</span></label>
+        <p class="hint background-hint">该功能为实验功能，请尽量用边缘明显的图片。</p>
+        <button class="primary" id="generateBtn" disabled>生成拼豆图纸 <span>→</span></button>
+        <button class="ratio-button" id="ratioBtn" disabled><span>↗</span> 按原图比例适配尺寸</button>
+      </aside>
+
+      <section class="canvas-area">
+        <div class="canvas-header">
+          <div><span class="eyebrow">02 · 预览图纸</span><h1 id="artTitle">等待你的图片</h1></div>
+          <div class="canvas-actions">
+            <button id="downloadBtn" disabled>下载 PNG</button>
+          </div>
+        </div>
+        <div class="artboard" id="artboard" title="将鼠标移到图纸上方，滚动滚轮可缩放">
+          <div class="empty-state" id="emptyState"><div class="empty-orb">✦</div><strong>上传一张图片，开始拼豆设计</strong><p>选择色卡与网格尺寸，即可生成图纸</p></div>
+          <canvas id="beadCanvas" aria-label="拼豆图纸预览"></canvas>
+        </div>
+        <div class="canvas-footer">
+          <span id="gridInfo">—</span>
+          <span>每个方格代表 1 颗拼豆</span>
+        </div>
+        <div class="pixel-editor" id="pixelEditor" hidden>
+          <div class="pixel-editor-title"><span id="selectedSwatch" class="selected-swatch"></span><div><strong id="selectedCell">已选择色块</strong><small id="selectedColorInfo">—</small></div></div>
+          <label>替换为色号 <select id="pixelColorSelect"></select></label>
+          <div class="pixel-editor-actions"><button id="applyPixelBtn">应用修改</button><button id="closePixelBtn" class="editor-cancel">取消</button></div>
+        </div>
+      </section>
+
+      <aside class="panel palette-panel">
+        <div class="panel-title"><span>03</span> 用料清单</div>
+        <div class="total-row"><div><small>预计需要</small><strong id="totalBeads">0</strong><small>颗拼豆</small></div><div class="color-total"><strong id="usedColors">0</strong><small>种颜色</small></div></div>
+        <div class="palette-list" id="paletteList">
+          <div class="palette-empty">生成图纸后，这里会列出<br />每种拼豆的数量。</div>
+        </div>
+      </aside>
+    </main>
+    <footer>豆格原型 · 所有图片处理均在你的浏览器本地完成</footer>
+    <script src="bead-palette.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
